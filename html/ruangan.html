@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Ruang Fasilitas — Sekolah Maitreyawira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/ruangan.css" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <img src="../images/logo.png" alt="Logo Sekolah Maitreyawira" class="brand-logo" />
+          <div class="brand-name">Sekolah<br />Maitreyawira</div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Menu Utama">
+          <a href="beranda.html" class="nav-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+            </svg>
+            <span>Beranda</span>
+          </a>
+
+          <a href="ekskul.html" class="nav-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Ekskul</span>
+          </a>
+
+          <a href="ruangan.html" class="nav-item active">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="17" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Ruangan</span>
+          </a>
+
+          <a href="profil.html" class="nav-item">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21a8 8 0 0 1 16 0" />
+            </svg>
+            <span>Profil</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="user-card">
+        <div class="user-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8.5" r="3.5" />
+            <path d="M5 19.5a7 7 0 0 1 14 0" />
+          </svg>
+        </div>
+        <div class="user-meta">
+          <strong>Eric Gunawan</strong>
+          <span id="sidebarRole">Guru</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" id="topSearchInput" placeholder="Cari fitur di sini..." aria-label="Cari fitur di sini" />
+        </div>
+
+        <button type="button" class="notif-btn" aria-label="Notifikasi">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="content-panel">
+        <div class="panel-header">
+          <div class="header-left">
+            <h1>Daftar Ruang Fasilitas</h1>
+            <div class="filter-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="text" id="roomSearchInput" placeholder="Cari ruangan..." aria-label="Cari ruangan" />
+            </div>
+          </div>
+
+          <div class="availability-card">
+            <h2>Cek Ketersediaan Ruangan</h2>
+            <p>Lihat jadwal ruangan yang tersedia sebelum melakukan booking</p>
+            <a href="ketersediaan-ruangan.html" class="btn-schedule">Lihat Jadwal Ruangan</a>
+          </div>
+        </div>
+
+        <div id="roomGrid" class="room-grid"></div>
+        <p id="emptyState" class="empty-state hidden">Ruangan tidak ditemukan.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/ruangan.js"></script>
+  <script src="../js/search-bar.js"></script>
+</body>
+</html>
