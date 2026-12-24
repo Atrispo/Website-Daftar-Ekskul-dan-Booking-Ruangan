@@ -14,11 +14,11 @@ const roomName = document.getElementById('roomName');
 const purpose = document.getElementById('purpose');
 const bookingError = document.getElementById('bookingError');
 const bookingSuccess = document.getElementById('bookingSuccess');
+const modalSukses = document.getElementById('modalSuksesBooking');
 
 if (selectedRoom) {
   roomName.value = selectedRoom;
 }
-
 
 function getMinBookingDate() {
   const date = new Date();
@@ -74,5 +74,10 @@ bookingForm.addEventListener('submit', (e) => {
   bookingError.classList.remove('visible');
   bookingSuccess.textContent = `Booking ruangan ${roomName.value} atas nama ${borrowerName.value.trim()} berhasil dikonfirmasi!`;
   bookingSuccess.classList.add('visible');
+
+  if (modalSukses) {
+    modalSukses.classList.add('open');
+  }
+
   bookingForm.reset();
 });

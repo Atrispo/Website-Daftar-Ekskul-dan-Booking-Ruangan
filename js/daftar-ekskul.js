@@ -137,8 +137,14 @@ function clearError(inputEl, errEl) {
   errEl.classList.remove('visible');
 }
 
-fullNameInput.addEventListener('input', () => clearError(fullNameInput, nameError));
-classInput.addEventListener('input', () => clearError(classInput, classError));
+// Nama hanya boleh huruf & spasi (otomatis hapus angka/simbol)
+fullNameInput.addEventListener('input', () => {
+  fullNameInput.value = fullNameInput.value.replace(/[^a-zA-Z\s]/g, '');
+  clearError(fullNameInput, nameError);
+});
+
+// Dropdown kelas menggunakan event 'change'
+classInput.addEventListener('change', () => clearError(classInput, classError));
 
 registerForm.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -149,12 +155,15 @@ registerForm.addEventListener('submit', (e) => {
   if (!nama) {
     showError(fullNameInput, nameError, 'Nama lengkap wajib diisi.');
     valid = false;
+  } else if (!/^[a-zA-Z\s]+$/.test(nama)) {
+    showError(fullNameInput, nameError, 'Nama hanya boleh berisi huruf dan spasi.');
+    valid = false;
   } else {
     clearError(fullNameInput, nameError);
   }
 
   if (!kelas) {
-    showError(classInput, classError, 'Kelas wajib diisi.');
+    showError(classInput, classError, 'Kelas wajib dipilih.');
     valid = false;
   } else {
     clearError(classInput, classError);
