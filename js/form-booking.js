@@ -71,6 +71,12 @@ bookingForm.addEventListener('submit', (e) => {
     return;
   }
 
+  if (endDate.value === startDate.value && endTime.value <= startTime.value) {
+    bookingError.textContent = 'Jam selesai harus lebih lambat dari jam mulai untuk booking di hari yang sama.';
+    bookingError.classList.add('visible');
+    return;
+  }
+
   bookingError.classList.remove('visible');
   bookingSuccess.textContent = `Booking ruangan ${roomName.value} atas nama ${borrowerName.value.trim()} berhasil dikonfirmasi!`;
   bookingSuccess.classList.add('visible');
